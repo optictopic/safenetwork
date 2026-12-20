@@ -112,22 +112,8 @@ h2{font-size:clamp(3rem,4.5vw,5.7rem);line-height:1.06}
 .prompt svg{margin-top:.24rem}
 .prompt strong{font-size:1.13rem}
 .prompt p{margin-top:.2rem;color:var(--copy);max-width:26rem}
-.stage{display:grid;place-items:center;perspective:1400px}
-.phone{position:relative;width:min(100%,392px);background:#fffefa;box-shadow:0 2px #52705f,0 5px #133f32,1px 8px #0b2e22,20px 29px 55px -13px #183e2e4d,-25px 36px 55px -18px #17391938;box-sizing:border-box;border:8px solid var(--ink);border-radius:44px;padding:24px;transform:rotateY(-7deg) rotateZ(3deg) rotateX(4deg);transform-style:preserve-3d;transition:transform .5s;scroll-margin-block:4rem}
-.phone:hover,.phone:focus-within,.phone.used,.phone:target{transform:none}
-.phonehead{padding-bottom:16px}
-.phonehead span{gap:6px;font-weight:bold}
-.badge{font-size:.875rem;padding:4px 11px;border-radius:50px;background:#f9e7be;color:#624413}
-#practice img{width:100%;aspect-ratio:1.35;object-fit:cover;border-radius:17px;object-position:50% 48%;display:block}
-#practice img.small{width:30%;aspect-ratio:1;float:right;margin:18px 0 10px 10px}
-#practice .hint{color:#376047;font-size:.9rem;margin-top:19px;font-weight:bold}
-#practice h3{font:400 2rem/1.09 var(--font);letter-spacing:-.04em;margin:.4rem 0 .7rem}
-#practice p{margin:.4rem 0}
-#practice .buttons{display:flex;clear:both;gap:9px;padding-top:16px;flex-wrap:wrap}
-.buttons button{padding:.65rem .9rem;min-height:48px;flex:auto}
 .soft{background:#e5eedf}
 .soft:hover{background:#d1e7cb}
-.reset{text-decoration:underline;display:block;min-height:44px;margin:8px auto 0;font-size:.94rem;text-underline-offset:4px}
 .world{position:relative;overflow:hidden;background:radial-gradient(circle at 23% 50%,#175043,transparent 36%),#0b352b;color:#fffbeb}
 .world .kicker,.world em,.help .kicker,.help em{color:var(--gold)}
 .world .text>p,.world details p{color:#e2eee5}
@@ -217,7 +203,6 @@ dialog.film{background:#103e31;color:white;width:min(96vw,calc((96svh - 102px)*.
  nav a{display:block;padding:14px 0}
  nav a+a{border-top:1px solid #b7bcad}
  .footlinks{gap:1.25rem}
- .phone{padding:20px}
  .footerrow{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:960px){
@@ -266,8 +251,6 @@ dialog.film{background:#103e31;color:white;width:min(96vw,calc((96svh - 102px)*.
  .questions h2{max-width:12em}
  .questions .kicker{margin-top:0}
  .questions{gap:1rem}
- .stage{padding:5px 0 11px}
- .phone{max-width:370px;transform:rotateY(-4deg) rotateZ(1deg)}
  .night{min-height:355px}
  .invite{padding-bottom:266px}
  .footerrow{padding:36px 0}
@@ -299,8 +282,6 @@ dialog.film{background:#103e31;color:white;width:min(96vw,calc((96svh - 102px)*.
  .invite .pill{min-height:50px;padding-inline:1.1rem;font-size:.95rem}
  .invite .actions{gap:.75rem}
  .garden img{object-position:58% center}
- .phone{border-width:6px;padding:17px}
- .phonehead{padding:4px 3px 14px}
  .filmbar{font-size:.95rem}
 }
 @media(max-width:370px){
@@ -311,12 +292,11 @@ dialog.film{background:#103e31;color:white;width:min(96vw,calc((96svh - 102px)*.
  .navrow .join{padding:.55rem .75rem}
  .menu{margin-left:0}
  .footlinks{grid-template-columns:1fr}
- .phonehead span{font-size:.9rem}
 }
 .still{scroll-behavior:auto}
 .still *,.still *:before,.still *:after{animation:none!important;transition:none!important}
 .still .appear{transform:none;opacity:1}
-.still .island,.still .phone,.still .garden img{transform:none}
+.still .island,.still .garden img{transform:none}
 .still .glints i{opacity:.45}
 @media(prefers-reduced-motion:reduce){:root:not(.user-motion){scroll-behavior:auto}:root:not(.user-motion) *{animation:none!important;transition:none!important}}
 
@@ -353,15 +333,6 @@ dialog.film{background:#103e31;color:white;width:min(96vw,calc((96svh - 102px)*.
 .purpose p{max-width:75ch;margin-top:.85rem;color:var(--copy);font-size:1rem;line-height:1.65}
 
 @media(max-height:700px) and (max-width:780px){
- .phone{padding:14px}
- .phonehead{padding-bottom:10px}
- #practice img:not(.small){max-height:25svh;object-fit:contain;margin:auto}
- #practice.preview img{max-height:16svh}
- #practice h3{font-size:1.65rem}
- #practice p{line-height:1.4}
- #practice .hint{margin-top:10px}
- #practice .buttons{padding-top:8px}
- #practice .buttons button{min-height:44px;padding:.55rem .75rem}
  .feedback{padding:20px}
  .feedback p,.feedback #result{margin:.75rem 0}
  .feedback .kicker{margin-bottom:.9rem}

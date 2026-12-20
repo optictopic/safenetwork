@@ -166,7 +166,7 @@ let resumeMusic=false;
 function updateScene(){
   const n=Math.min(17,Math.floor(video.currentTime/10));
   $('#previous').disabled=n===0;
-  $('#next').textContent=n===17?'Try it':'Next →';
+  $('#next').textContent=n===17?'Replay':'Next →';
   $('#scene').textContent=(n+1)+' / 18';
 }
 $('#watch').onclick=()=>{
@@ -185,7 +185,7 @@ video.onplaying=()=>$('#direct').hidden=true;
 video.ontimeupdate=updateScene;
 $('#previous').onclick=()=>{video.currentTime=Math.max(0,Math.min(17,Math.floor(video.currentTime/10))-1)*10;};
 $('#next').onclick=()=>{
-  if(video.currentTime>=170){film.close();startExample();}
+  if(video.currentTime>=170){video.currentTime=0;video.play().catch(()=>{});}
   else video.currentTime=(Math.floor(video.currentTime/10)+1)*10;
 };
 film.addEventListener('close',()=>{
@@ -205,61 +205,18 @@ document.addEventListener('visibilitychange',()=>{
   }
   if(document.hidden && film.open)video.pause();
 });
-// Only fictional, local examples. Practice approval cannot create a real listing.
-const steps = {
- initial:['Only you can see this','Garden stool','Collection · Garden shed','Keep it on your list or get it ready to sell.',[['Keep','kept'],['Sell','draft']]],
- kept:['Kept private','Garden stool','Collection · Garden shed','Only you can see it. You can change your mind at any time.',[['Sell','draft']]],
- draft:['Still private','Garden stool','Asking price · $35','You chose Sell. Nobody else can see it yet.',[['Keep','kept'],['Review listing','review']]],
- review:['Buyer preview · Still private','Garden stool · $35','Wooden stool with green legs.','Buyers would see just this photo, title, price, and description. Your name and collection stay private.',[['Go back','draft'],['Post practice listing','posted']]],
- posted:['Listed in practice','Garden stool · $35','A pretend offer came in.','A neighbor offers $25. Would you like to accept?', [['Decline','declined'],['Accept $25','sold'],['Withdraw listing','withdrawn']]],
- declined:['Listed in practice','Offer declined','The price is still $35.','No one bought the stool.',[['Withdraw listing','withdrawn'],['See offer again','posted']]],
- withdrawn:['Only you can see this','Listing withdrawn','The stool is back on your private list.','No one bought it. You can try again.',[['Try again','draft'],['Write feedback','feedback']]],
- sold:['Practice complete','Agreed at $25','You and your neighbor each get the same note.','Garden stool · $25 agreed. The listing is closed. No money changed hands.',[['Write feedback','feedback']]]
-};
-let practiceState='initial';
-const sample=$('#sample'),practice=$('#practice');
-function practiceStep(id,active=true){
-  if(id==='feedback'){openFeedback();return;}
-  practiceState=id;
-  const [hint,title,subtitle,details,actions]=steps[id];
-  practice.replaceChildren();
-  const img=document.createElement('img');
-  img.src='stool.webp';img.alt='Wooden garden stool with green legs';img.loading='lazy';
-  if(!['initial','kept','draft','review'].includes(id))img.className='small';
-  practice.classList.toggle('preview',id==='review');
-  practice.append(img);
-  for(const [tag,t,cls] of [['p',hint,'hint'],['h3',title,''],['p',subtitle,''],['p',details,'']]){
-    const block=document.createElement(tag);
-    block.textContent=t;block.className=cls;practice.append(block);
-  }
-  const row=document.createElement('div');row.className='buttons';
-  for(const [label,to] of actions){
-    const button=document.createElement('button');
-    button.textContent=label;button.className='pill '+(['kept','declined','withdrawn'].includes(to)||label==='Go back'?'soft':'solid');
-    button.onclick=()=>practiceStep(to);row.append(button);
-  }
-  practice.append(row);
-  $('.reset').hidden=id==='initial';
-  sample.classList.toggle('used',id!=='initial');
-  if(active){
-    sample.focus({preventScroll:true});
-    const rect=sample.getBoundingClientRect();
-    if(rect.top<5||rect.bottom>innerHeight-6)sample.scrollIntoView({block:'center'});
-  }
-}
-function startExample(){
-  if(practiceState==='sold'||practiceState==='withdrawn')practiceStep('initial',false);
+// The video, the introduction and the FAQ share the same practice session.
+function startExample(detail){
   if(location.hash!=='#sample')location.hash='#sample';
-  sample.focus({preventScroll:true});
-  sample.scrollIntoView({block:'center'});
+  $('#sample').dispatchEvent(new CustomEvent('bonivi-start',{detail}));
 }
+$('#video-try').onclick=()=>{film.close();startExample();};
 all('a[href="#sample"]').forEach(link=>link.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
-  startExample();
+  startExample(link.id==='try'?'camera':'home');
 }));
-$('.reset').onclick=()=>practiceStep('initial');
-practiceStep('initial',false);
+$('#sample').addEventListener('bonivi-feedback',()=>openFeedback());
 const note=$('#note'),result=$('#result'),form=$('form',feedback);
 function openFeedback(){
   result.textContent='Nothing is sent automatically.';
@@ -271,7 +228,7 @@ note.oninput=()=>{note.setCustomValidity('');result.textContent='Nothing is sent
 function getNote(){
   const entry=note.value.trim();
   if(!entry){note.setCustomValidity('Please write a short note first.');note.reportValidity();return '';}
-  return 'SafeNetwork · Garden stool test\n'+entry;
+  return 'SafeNetwork · Bonivi practice\n'+entry;
 }
 form.onsubmit=async e=>{
   e.preventDefault();const text=getNote();if(!text)return;

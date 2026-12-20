@@ -9,8 +9,10 @@
 <link rel="icon" href="oak.svg">
 <link rel="preload" as="image" href="valley.webp">
 <link rel="preload" as="font" type="font/ttf" href="Fraunces_400Regular.ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=village1">
-<script defer src="home.js?v=village1"></script>
+<link rel="stylesheet" href="style.css?v=lamp1">
+<script defer src="home.js?v=lamp1"></script>
+<link rel="stylesheet" href="practice.css?v=lamp1">
+<script defer src="practice.js?v=lamp1"></script>
 <script defer src="globe.js"></script>
 </head>
 <body>
@@ -57,7 +59,7 @@
  <div class="text appear">
   <span class="kicker">Our vision</span>
   <h2 id="why">It starts with <em>each other.</em></h2>
-  <p>Somewhere nearby, a neighbor needs a stool. You have one in the shed. What if you could find each other without sharing your whole life online?</p>
+  <p>A neighbor needs a reading light. You have a lamp sitting in the garage. What if you could find each other without sharing your whole life online?</p>
   <p>As machines take on more work, people still have things to offer. We want everyone to have a way to earn a little, lend a hand, or ask for help.</p>
   <p>That’s the idea behind SafeNetwork. You choose what to share, who to trust, and how to work together.</p>
  </div>
@@ -67,17 +69,16 @@
   <div class="text appear">
    <span class="kicker">Private Vault</span>
    <h2 id="private">Your things.<br><em>Your choice.</em></h2>
-   <p>Our first project is a private list of the things you own. Take a photo. Give it a name. Sort it by room or estate sale. Keep the list for yourself, even if it’s just for insurance.</p>
-   <p>Choose <strong>Sell</strong> to start a draft. It stays private until you review it and choose to share it.</p>
-   <div class="prompt"><svg class="icon"><use href="#leaf"/></svg><div><strong>Try it with a garden stool.</strong><p>Choose Sell and see if you can get a $25 offer. This is just practice. You won’t need an account, a photo, or money.</p></div></div>
-   <a class="pill solid" href="#sample" id="try">Try the example</a>
+   <p>Keep a private list of what you own, room by room. You choose what to share and who can see it.</p>
+   <p>In <strong>Bonivi</strong>, our practice app, you can sell a lamp and also offer to lend it. A friend might borrow it for free. Someone else might only see the price.</p>
+   <div class="prompt"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg><div><strong>Try it with Rose’s lamp.</strong><p>Take a pretend photo and follow Rose’s choices or make your own. No real camera, account or money needed.</p></div></div>
+   <a class="pill solid" href="#sample" id="try">Try it · Take a photo</a>
   </div>
   <div class="stage appear">
-   <div class="phone" id="sample" tabindex="-1" role="region" aria-label="Private Vault practice">
-    <div class="phonehead"><span><svg class="icon"><use href="#lock"/></svg>Private Vault</span><span class="badge">Practice</span></div>
-    <div id="practice" aria-live="polite" aria-atomic="true"></div>
-    <noscript>Enable JavaScript to try selling the sample stool. All practice stays in your browser.</noscript>
-    <button class="reset" hidden>Start over</button>
+   <div class="phone" id="sample" tabindex="-1" role="region" aria-label="Bonivi practice app">
+    <div class="phonehead"><span><img src="oak.svg" width="29" height="29" alt="">Bonivi</span><span class="badge">Practice</span></div>
+    <div id="practice"></div>
+    <noscript>Enable JavaScript to try the lamp example.</noscript>
    </div>
   </div>
  </div>
@@ -88,7 +89,7 @@
   <div class="text appear">
    <span class="kicker">The network</span>
    <h2 id="connected">Many communities.<br><em>One open door.</em></h2>
-   <p>Imagine posting the stool once. A buyer finds it on a different site, run by their own community. You can still talk and agree on a price.</p>
+   <p>Imagine posting the lamp once. A buyer finds it on a different site, run by their own community. You can still talk and agree on a price.</p>
    <p>We’re building a way for independent sites to work together so no one company gets to decide who can take part.</p>
    <details><summary>Who controls my reputation?</summary><p>You should be able to take proof of a good trade with you. Our goal is a circle of trust you build from real experiences. No single score should follow you around or decide your future.</p></details>
    <details><summary>Could I lend something or ask for help?</summary><p>That’s part of the plan. Lend a drill for a day, offer a reward for moving a table, or help a neighbor sell a box of tools. You both choose the terms and keep your own copy of the agreement.</p></details>
@@ -99,7 +100,7 @@
 <section class="wrap section questions" id="questions" aria-labelledby="faq">
  <div class="text appear"><span class="kicker">Questions</span><h2 id="faq">A few things <br>you might <em>ask.</em></h2></div>
  <div class="answers appear">
-  <details><summary>Can I use Private Vault today?</summary><p>You can try the garden stool example here. We’re still testing the full app in private. This page has no real listings, payments, or accounts.</p><a href="#sample">Try the example</a></details>
+  <details><summary>Can I use Private Vault today?</summary><p>You can try the Bonivi lamp example here. We’re still testing the full app in private. This page has no real listings, payments, or accounts.</p><a href="#sample">Try the example</a></details>
   <details><summary>Do I need to prove who I am?</summary><p>Keeping your own list should never need an ID. For sales, we’re exploring ways to let you prove who you are without showing your legal name on the listing. You may also choose to have AI check the listing itself.</p></details>
   <details><summary>Where will my pictures go?</summary><p>The plan is to keep originals on your device. You’ll review a separate copy before sharing it. We want to remove location details and give you a way to crop the picture or hide the background. Sending photos to an outside AI should always take your permission.</p></details>
   <details><summary>What happens if I lose my phone?</summary><p>A list kept only on a phone can be lost with it. We’re working toward backups you control, with a way to restore your list on a new device. We’re interested in <a href="https://autonomi.com/" rel="noreferrer">Autonomi</a> as one possible storage option.</p></details>
@@ -112,7 +113,7 @@
  <div class="wrap invite appear">
   <span class="kicker">Help us test</span>
   <h2 id="together">Make it work <em>for everyone.</em></h2>
-  <p>Try selling the garden stool. Was a button hard to find? Did a step feel confusing? Tell us what would make it easier. Anyone can help.</p>
+  <p>Try selling or lending the lamp. Was a button hard to find? Did a step feel confusing? Tell us what would make it easier. Anyone can help.</p>
   <div class="actions"><a class="pill gold" href="#sample">Try the example</a><button class="pill outlined" data-feedback>Write feedback</button></div>
  </div>
 </section>
@@ -125,10 +126,10 @@
 </div>
 </footer>
 <dialog class="film" aria-labelledby="storytitle">
- <div class="storyhead"><strong id="storytitle">Bonivi · The little lamp</strong>
+ <div class="storyhead"><strong id="storytitle">Bonivi <span id="scene"></span></strong>
  <button class="round exit" aria-label="Close story"><svg class="icon"><use href="#close"/></svg></button></div>
  <video controls playsinline preload="none" aria-label="How Rose lists a lamp in Bonivi" src="Bonivi-Village.mp4"></video>
- <div class="storynav"><button id="previous">← Back</button><span id="scene" aria-live="polite"></span><button id="next">Next →</button></div>
+ <div class="storynav"><button id="previous">← Back</button><button id="video-try">Let me try</button><button id="next">Next →</button></div>
  <a id="direct" hidden href="Bonivi-Village.mp4">Open the video directly</a>
 </dialog>
 <dialog class="feedback" aria-labelledby="feedbacktitle">
