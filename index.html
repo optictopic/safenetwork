@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffdf7">
+<meta name="description" content="Explore SafeNetwork and try a sample Private Vault. See how you could keep a private list of what you own and choose what to share.">
+<title>SafeNetwork · A little more freedom for everyone</title>
+<link rel="icon" href="oak.svg">
+<link rel="preload" as="image" href="valley.webp">
+<link rel="preload" as="font" type="font/ttf" href="Fraunces_400Regular.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="home.js"></script>
+<script defer src="globe.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-8 11-10 13Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.6q0-2.1 1.8-1l12 7.3q1.9 1.1 0 2.2l-12 7.3Q6 21.5 6 19.4Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-8v6" stroke-width="2"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="m2 9 4.4 0L12 4v16l-5.6-5H2zm15 .5 5 5m0-5-5 5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C15 6 9 3 5 9a7 7 0 1 0 12 8c3-4 3-9 3-14ZM2 22l12-12"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8 0-.8 0-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.7 1.4 3.5 1 .1-.7.4-1.2.8-1.5-2.7-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.4-.6-1.6.2-3.2 0 0 1-.3 3.3 1a11 11 0 0 1 6 0c2.2-1.3 3.2-1 3.2-1 .8 1.6.3 2.8.2 3.2.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="home">
+ <div class="wrap navrow">
+  <a href="#home" class="brand"><img src="oak.svg" alt="" width="49" height="49">SafeNetwork</a>
+  <nav aria-label="Main" id="links"><a href="#vision">Our vision</a><a href="#vault">Private Vault</a><a href="#network">The network</a><a href="#questions">FAQ</a></nav>
+  <a class="pill join" href="#help"><svg class="icon"><use href="#heart"/></svg>Help us test</a>
+  <button class="menu" aria-expanded="false" aria-label="Menu" aria-controls="links"><span></span><span></span></button>
+ </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="welcome">
+ <div class="sky" aria-hidden="true">
+   <div class="island"><img fetchpriority="high" src="valley.webp" width="1672" height="941" alt=""><div class="glints"></div></div>
+   <div class="haze"></div>
+   <div class="flock"><i></i><i></i><i></i></div>
+   <div class="butterfly"><i></i><i></i></div>
+ </div>
+ <div class="wrap intro">
+  <h1 id="welcome">A little more<br>freedom for<br><em>everyone.<svg aria-hidden="true" viewBox="0 0 430 32" preserveAspectRatio="none"><path d="M4 26 Q161 -8 398 9 Q414 10 425 14 Q180 5 10 30Z"/><path d="M107 22 Q292 3 392 24 Q277 12 107 23Z"/></svg></em></h1>
+  <p>We’re building a way to trade, share, and help each other while keeping control of our own information.</p>
+  <div class="actions"><a class="pill solid" href="#vision"><span class="wide">Explore our vision</span><span class="compact">Our vision</span></a><button class="watch" id="watch"><span><svg class="icon"><use href="#play"/></svg></span>Watch our story</button></div>
+ </div>
+ <div class="hero-bottom wrap">
+  <a class="scroll" href="#vision"><span class="mouse"></span>Scroll to explore</a>
+  <div class="controls"><button class="round audio" aria-label="Turn sound on" aria-pressed="false" title="Turn sound on"><svg class="icon"><use href="#mute"/></svg></button><button class="round motion" aria-label="Pause motion" title="Pause motion"><svg class="icon"><use href="#pause"/></svg></button></div>
+ </div>
+</section>
+<section class="wrap vision section" id="vision" aria-labelledby="why">
+ <figure class="garden appear"><img src="garden.webp" loading="lazy" width="1340" height="754" alt="Two neighbors share a potted plant in a sunlit garden."></figure>
+ <div class="text appear">
+  <span class="kicker">Our vision</span>
+  <h2 id="why">It starts with <em>each other.</em></h2>
+  <p>Somewhere nearby, a neighbor needs a stool. You have one in the shed. What if you could find each other without sharing your whole life online?</p>
+  <p>As machines take on more work, people still have things to offer. We want everyone to have a way to earn a little, lend a hand, or ask for help.</p>
+  <p>That’s the idea behind SafeNetwork. You choose what to share, who to trust, and how to work together.</p>
+ </div>
+</section>
+<section class="vault section" id="vault" aria-labelledby="private">
+ <div class="wrap cols">
+  <div class="text appear">
+   <span class="kicker">Private Vault</span>
+   <h2 id="private">Your things.<br><em>Your choice.</em></h2>
+   <p>Our first project is a private list of the things you own. Take a photo. Give it a name. Sort it by room or estate sale. Keep the list for yourself, even if it’s just for insurance.</p>
+   <p>Marking something <strong>Sell</strong> keeps it private. You get to check exactly what a buyer would see before you share it.</p>
+   <div class="prompt"><svg class="icon"><use href="#leaf"/></svg><div><strong>Try it with a garden stool.</strong><p>Pick Sell, then see if you can get a $25 offer. It’s all pretend. No account, photos, or real money needed.</p></div></div>
+   <a class="pill solid" href="#sample" id="try">Try the example</a>
+  </div>
+  <div class="stage appear">
+   <div class="phone" id="sample" tabindex="-1" role="region" aria-label="Private Vault practice">
+    <div class="phonehead"><span><svg class="icon"><use href="#lock"/></svg>Private Vault</span><span class="badge">Practice</span></div>
+    <div id="practice" aria-live="polite" aria-atomic="true"></div>
+    <noscript>Enable JavaScript to try selling the sample stool. All practice stays in your browser.</noscript>
+    <button class="reset" hidden>Start over</button>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="world section" id="network" aria-labelledby="connected">
+ <div class="wrap cols">
+  <div class="planet appear"><canvas id="globe" aria-hidden="true"></canvas></div>
+  <div class="text appear">
+   <span class="kicker">The network</span>
+   <h2 id="connected">Many communities.<br><em>One open door.</em></h2>
+   <p>Imagine posting the stool once. A buyer finds it on a different site, run by their own community. You can still talk and agree on a price.</p>
+   <p>We’re building a way for independent sites to work together so no one company gets to decide who can take part.</p>
+   <details><summary>Who controls my reputation?</summary><p>You should be able to take proof of a good trade with you. Our goal is a circle of trust you build from real experiences. No single score should follow you around or decide your future.</p></details>
+   <details><summary>Could I lend something or ask for help?</summary><p>That’s part of the plan. Lend a drill for a day, offer a reward for moving a table, or help a neighbor sell a box of tools. You both choose the terms and keep your own copy of the agreement.</p></details>
+   <details><summary>Could my AI help me?</summary><p>Yes, if you choose. We want an assistant to sort a pile of photos, hide a busy background, or find a match by talking to another person’s assistant. You set its limits. You can also do it all yourself.</p></details>
+  </div>
+ </div>
+</section>
+<section class="wrap section questions" id="questions" aria-labelledby="faq">
+ <div class="text appear"><span class="kicker">Questions</span><h2 id="faq">A few things <br>you might <em>ask.</em></h2></div>
+ <div class="answers appear">
+  <details><summary>Can I use Private Vault today?</summary><p>You can try the garden stool example here. We’re still testing the full app in private. This page has no real listings, payments, or accounts.</p><a href="#sample">Try the example</a></details>
+  <details><summary>Do I need to prove who I am?</summary><p>Keeping your own list should never need an ID. For selling, we plan to let you verify your identity privately or agree to an AI review of the listing before it goes up. Neither choice would put your legal name on the listing.</p></details>
+  <details><summary>Where will my pictures go?</summary><p>The plan is to keep originals on your device. You’ll review a separate copy before sharing it. We want to remove location details and give you a way to crop the picture or hide the background. Sending photos to an outside AI should always take your permission.</p></details>
+  <details><summary>What happens if I lose my phone?</summary><p>A list kept only on a phone can be lost with it. We’re working toward backups you control, with a way to restore your list on a new device. We’re interested in <a href="https://autonomi.com/" rel="noreferrer">Autonomi</a> as one possible storage option.</p></details>
+  <details><summary>Do I need special software or digital money?</summary><p>Our goal is as simple as scanning a QR code or opening a link on your phone. You should be able to take part without an AI assistant, a crypto wallet, or a social media account.</p></details>
+  <details id="code"><summary>How can I help with the code?</summary><p>Private Vault’s code is still private. Once we open it on GitHub, we’ll invite you to fork it, build your own version, and help different versions work together.</p><a href="https://docs.github.com/en/get-started/quickstart/fork-a-repo" rel="noreferrer">Learn about forks on GitHub</a></details>
+ </div>
+</section>
+<section class="help" id="help" aria-labelledby="together">
+ <div class="night" aria-hidden="true"><img src="panorama.webp" loading="lazy" alt=""><div class="glints"></div></div>
+ <div class="wrap invite appear">
+  <span class="kicker">Help us test</span>
+  <h2 id="together">Make it work <em>for everyone.</em></h2>
+  <p>One confusing button is worth telling us about. Try the stool, then let us know where you got stuck or what would make it easier. Anyone can help.</p>
+  <div class="actions"><a class="pill gold" href="#sample">Try the example</a><button class="pill outlined" data-feedback>Share feedback</button></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap footerrow"><a href="#home" class="brand"><img src="oak.svg" alt="" width="45" height="45">SafeNetwork</a><div class="footlinks"><a href="#vision">Our vision</a><a href="#vault">Private Vault</a><a href="#code" class="code"><svg class="icon"><use href="#github"/></svg>Help with code</a><button class="motion">Pause motion</button></div></div>
+<div class="wrap purpose">
+  <h2>Free software. Open participation.</h2>
+  <p>SafeNetwork is an independent, community-driven project. Our goal is to make Private Vault free for everyone to use and share.</p>
+  <p>This site explains the project, lets you try a demo, and invites you to help improve it. All items, prices, and offers here are fictional. Nothing is for sale, and this site handles no payments or real transactions.</p>
+</div>
+</footer>
+<dialog class="film" aria-labelledby="storytitle">
+ <div class="slide"><img alt="" src="valley.webp"></div>
+ <button class="round exit" aria-label="Close story"><svg class="icon"><use href="#close"/></svg></button>
+ <div class="captions"><div aria-live="polite"><h2 id="storytitle"></h2><p id="storyline"></p></div>
+ <div class="timeline"></div>
+ <div class="filmbar">
+  <button id="previous">Back</button><div class="controls"><button class="round audio" aria-label="Turn sound on" aria-pressed="false"><svg class="icon"><use href="#mute"/></svg></button><button class="round" id="playpause" aria-label="Pause story"><svg class="icon"><use href="#pause"/></svg></button></div><button id="next">Next</button>
+ </div></div>
+</dialog>
+<dialog class="feedback" aria-labelledby="feedbacktitle">
+ <button class="round exit" aria-label="Close feedback"><svg class="icon"><use href="#close"/></svg></button>
+ <span class="kicker">Help us test</span><h2 id="feedbacktitle">What did you notice?</h2>
+ <p>Share a note with the person who invited you. Leave out any personal details.</p>
+ <form><label for="note">What worked or felt confusing?</label>
+ <textarea rows="4" id="note" required maxlength="1500" placeholder="I expected the Sell button to…"></textarea>
+ <div class="actions"><button class="pill solid" id="copy" type="submit">Copy feedback</button><button class="pill soft" id="share" hidden type="button">Share note</button><button class="pill soft" id="save" type="button">Save note</button></div>
+ <p id="result" role="status">This page keeps your note here until you choose where to send it.</p></form>
+</dialog>
+</body>
+</html>
