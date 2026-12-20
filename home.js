@@ -92,42 +92,41 @@ window.addEventListener('scroll',()=>{
   if(!still && scrollY < hero.offsetHeight+20)
     hero.style.setProperty('--y',Math.max(0,scrollY*.115)+'px');
 },{passive:true});
-// Soft original pentatonic soundscape. It starts only on a sound-button press.
-let audio, master, timer, step=0, sound=false;
-const melody=[0,7,12,16,14,7,9,4,2,9,16,19,14,12,7,4];
-function tone(pitch,duration,vol,delay=0){
-  const time=audio.currentTime+delay;
-  const osc=audio.createOscillator(), env=audio.createGain();
-  osc.frequency.value=196*Math.pow(2,pitch/12);
-  env.gain.setValueAtTime(.00001,time);
-  env.gain.exponentialRampToValueAtTime(vol,time+.12);
-  env.gain.exponentialRampToValueAtTime(.00001,time+duration);
-  osc.connect(env).connect(master);
-  osc.start(time); osc.stop(time+duration+.2);
-}
-function chime(){
-  if(!sound||document.hidden)return;
-  const n=melody[step%melody.length];
-  tone(n,5,.065);tone(n+12,3.3,.009,.04);
-  if(step%4===0){tone(n-12,9,.055);tone(n-5,8,.024,.3);}
-  step++;
-}
-function appearance(){
+// Morning in the Village Square, take one. Load only on request.
+let audio, master, track, sound=false;
+function appearance(label){
   all('.audio').forEach(b=>{
     b.setAttribute('aria-pressed',String(sound));
-    icon(b,sound?'sound':'mute',sound?'Turn sound off':'Turn sound on');
+    icon(b,sound?'sound':'mute',label || (sound?'Turn sound off':'Turn sound on'));
   });
 }
-all('.audio').forEach(btn=>btn.onclick=async()=>{
+function unavailable(){
+  sound=false;
+  appearance('Music unavailable. Tap to retry');
+}
+async function playMusic(){
   try{
-    if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.connect(audio.destination);}
-    if(!sound){
-      await audio.resume();sound=true;master.gain.setTargetAtTime(.8,audio.currentTime,.09);chime();timer=setInterval(chime,1500);
-    }else{
-      sound=false;clearInterval(timer);master.gain.setTargetAtTime(0,audio.currentTime,.07);
+    if(!audio){
+      audio=new (window.AudioContext||window.webkitAudioContext)();
+      master=audio.createGain();
+      master.connect(audio.destination);
+      track=new Audio('morning-in-the-village-square.mp3');
+      track.loop=true;
+      audio.createMediaElementSource(track).connect(master);
     }
-    appearance();
-  }catch{btn.title='Sound unavailable in this browser';btn.setAttribute('aria-label',btn.title);btn.disabled=true;}
+    if(track.error)track.load();
+    master.gain.setValueAtTime(0,audio.currentTime);
+    master.gain.linearRampToValueAtTime(.18,audio.currentTime+1.6);
+    await Promise.all([audio.resume(),track.play()]);
+  }catch{
+    if(sound && !document.hidden)unavailable();
+  }
+}
+all('.audio').forEach(btn=>btn.onclick=()=>{
+  sound=!sound;
+  appearance();
+  if(sound)playMusic();
+  else if(track)track.pause();
 });
 const film=$('.film'), feedback=$('.feedback');
 all('.exit').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -191,7 +190,7 @@ film.addEventListener('keydown',e=>{
 });
 film.addEventListener('close',()=>{root.classList.remove('watching');playStory(false);if(pan)pan.cancel();});
 document.addEventListener('visibilitychange',()=>{
-  if(sound && audio) { if(document.hidden) audio.suspend(); else audio.resume().catch(()=>{}); }
+  if(sound && track) { if(document.hidden) track.pause(); else playMusic(); }
   if(document.hidden && film.open)playStory(false);
 });
 // Only fictional, local examples. Practice approval cannot create a real listing.
