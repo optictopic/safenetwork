@@ -161,70 +161,38 @@ all('dialog').forEach(d=>d.onclick=e=>{
   const r=d.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
 });
-const frames=[
- ['valley','A stool sits in a shed.','You haven’t used it in a year. Two streets over, someone could use it every day.'],
- ['stool','You decide what to share.','Your list stays private. You choose which photo and details a buyer can see.'],
- ['garden','A neighbor finds you.','Your neighbor finds the stool on another site. You can agree on a price or lend it for the day.'],
- ['panorama','Imagine that everywhere.','Try selling the stool yourself. It’s just practice. No money changes hands.']
-];
-let scene=0,elapsed=0,last=0,running=false,frameId,pan;
-const duration=8200;
-const strips=frames.map(()=>$('.timeline').appendChild(document.createElement('i')));
-function progress(){
-  strips.forEach((s,i)=>s.style.setProperty('--amount',i<scene?1:i===scene?elapsed/duration:0));
-  if(pan)pan.currentTime=elapsed;
-}
-function playStory(on){
-  running=on;
-  $('#playpause').textContent=on?'Pause story':elapsed===duration?'Replay story':elapsed?'Resume story':'Play story';
-  cancelAnimationFrame(frameId);
-  if(on){last=performance.now();frameId=requestAnimationFrame(tick);}
-}
-function tick(time){
-  if(!running)return;
-  elapsed=Math.min(duration,elapsed+Math.max(0,time-last)); last=time;
-  progress();
-  if(elapsed>=duration) {
-    if(scene===frames.length-1){playStory(false);return;}
-    showScene(scene+1);
-  }
-  frameId=requestAnimationFrame(tick);
-}
-function showScene(i){
-  scene=i;elapsed=0;
-  const [image,title,line]=frames[i];
-  const pic=$('.slide img');
-  pic.src=image+'.webp';
-  pic.style.objectPosition=['73% 45%','50% 16%','55% 45%','50% 52%'][i];
-  $('#storytitle').textContent=title;$('#storyline').textContent=line;
-  $('#previous').disabled=i===0;
-  $('#next').textContent=scene===frames.length-1?'Try it':'Next';
-  if(pan){pan.cancel();pan=null;}
-  if(!still && pic.animate){
-    pan=pic.animate([{transform:'scale(1.02)'},{transform:'scale(1.115)'}],{duration,fill:'both'});
-    pan.pause();
-  }
-  progress();
+const video=$('video',film);
+let resumeMusic=false;
+function updateScene(){
+  const n=Math.min(17,Math.floor(video.currentTime/10));
+  $('#previous').disabled=n===0;
+  $('#next').textContent=n===17?'Try it':'Next →';
+  $('#scene').textContent=(n+1)+' / 18';
 }
 $('#watch').onclick=()=>{
-  $('.music-story').append(music);
-  showScene(0);
+  resumeMusic=!track.paused;
+  attempt++;
+  track.pause();
   film.showModal();
   root.classList.add('watching');
-  playStory(!still);
+  if(video.error)video.load();
+  if(video.ended)video.currentTime=0;
+  updateScene();
+  video.play().catch(()=>{if(video.error)$('#direct').hidden=false;});
 };
-$('#playpause').onclick=()=>{if(elapsed===duration)showScene(0);playStory(!running);};
-$('#previous').onclick=()=>{if(scene>0){showScene(scene-1);playStory(running);}};
-$('#next').onclick=()=>{if(scene===frames.length-1){film.close();startExample();}else{showScene(scene+1);playStory(running);}};
-film.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight' && scene<frames.length-1)$('#next').click();
-  if(e.key==='ArrowLeft')$('#previous').click();
-});
+video.onerror=()=>$('#direct').hidden=false;
+video.onplaying=()=>$('#direct').hidden=true;
+video.ontimeupdate=updateScene;
+$('#previous').onclick=()=>{video.currentTime=Math.max(0,Math.min(17,Math.floor(video.currentTime/10))-1)*10;};
+$('#next').onclick=()=>{
+  if(video.currentTime>=170){film.close();startExample();}
+  else video.currentTime=(Math.floor(video.currentTime/10)+1)*10;
+};
 film.addEventListener('close',()=>{
-  $('.music-home').append(music);
+  video.pause();
   root.classList.remove('watching');
-  playStory(false);
-  if(pan){pan.cancel();pan=null;}
+  if(resumeMusic && !document.hidden)playMusic();
+  resumeMusic=false;
 });
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
@@ -235,7 +203,7 @@ document.addEventListener('visibilitychange',()=>{
     resumeOnReturn=false;
     playMusic();
   }
-  if(document.hidden && film.open)playStory(false);
+  if(document.hidden && film.open)video.pause();
 });
 // Only fictional, local examples. Practice approval cannot create a real listing.
 const steps = {

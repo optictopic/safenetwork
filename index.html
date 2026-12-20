@@ -9,8 +9,8 @@
 <link rel="icon" href="oak.svg">
 <link rel="preload" as="image" href="valley.webp">
 <link rel="preload" as="font" type="font/ttf" href="Fraunces_400Regular.ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=music2">
-<script defer src="home.js?v=music2"></script>
+<link rel="stylesheet" href="style.css?v=village1">
+<script defer src="home.js?v=village1"></script>
 <script defer src="globe.js"></script>
 </head>
 <body>
@@ -125,16 +125,11 @@
 </div>
 </footer>
 <dialog class="film" aria-labelledby="storytitle">
- <div class="slide"><img alt="" src="valley.webp"></div>
- <div class="music-story"></div>
- <button class="round exit" aria-label="Close story"><svg class="icon"><use href="#close"/></svg></button>
- <div class="captions"><div aria-live="polite"><h2 id="storytitle"></h2><p id="storyline"></p></div>
- <div class="timeline"></div>
- <div class="filmbar">
-  <button id="previous">Back</button>
-  <button id="playpause">Pause story</button>
-  <button id="next">Next</button>
- </div></div>
+ <div class="storyhead"><strong id="storytitle">Bonivi · The little lamp</strong>
+ <button class="round exit" aria-label="Close story"><svg class="icon"><use href="#close"/></svg></button></div>
+ <video controls playsinline preload="none" aria-label="How Rose lists a lamp in Bonivi" src="Bonivi-Village.mp4"></video>
+ <div class="storynav"><button id="previous">← Back</button><span id="scene" aria-live="polite"></span><button id="next">Next →</button></div>
+ <a id="direct" hidden href="Bonivi-Village.mp4">Open the video directly</a>
 </dialog>
 <dialog class="feedback" aria-labelledby="feedbacktitle">
  <button class="round exit" aria-label="Close feedback"><svg class="icon"><use href="#close"/></svg></button>
