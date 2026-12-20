@@ -9,8 +9,8 @@
 <link rel="icon" href="oak.svg">
 <link rel="preload" as="image" href="valley.webp">
 <link rel="preload" as="font" type="font/ttf" href="Fraunces_400Regular.ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="home.js"></script>
+<link rel="stylesheet" href="style.css?v=music2">
+<script defer src="home.js?v=music2"></script>
 <script defer src="globe.js"></script>
 </head>
 <body>
@@ -18,8 +18,6 @@
 <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-8 11-10 13Z"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.6q0-2.1 1.8-1l12 7.3q1.9 1.1 0 2.2l-12 7.3Q6 21.5 6 19.4Z" stroke="none" fill="currentColor"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
-<symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-8v6" stroke-width="2"/></symbol>
-<symbol id="mute" viewBox="0 0 24 24"><path d="m2 9 4.4 0L12 4v16l-5.6-5H2zm15 .5 5 5m0-5-5 5"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
 <symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C15 6 9 3 5 9a7 7 0 1 0 12 8c3-4 3-9 3-14ZM2 22l12-12"/></symbol>
@@ -29,9 +27,9 @@
 <header id="home">
  <div class="wrap navrow">
   <a href="#home" class="brand"><img src="oak.svg" alt="" width="49" height="49">SafeNetwork</a>
-  <nav aria-label="Main" id="links"><a href="#vision">Our vision</a><a href="#vault">Private Vault</a><a href="#network">The network</a><a href="#questions">FAQ</a></nav>
   <a class="pill join" href="#help"><svg class="icon"><use href="#heart"/></svg>Help us test</a>
   <button class="menu" aria-expanded="false" aria-label="Menu" aria-controls="links"><span></span><span></span></button>
+  <nav aria-label="Main" id="links"><a href="#vision">Our vision</a><a href="#vault">Private Vault</a><a href="#network">The network</a><a href="#questions">FAQ</a></nav>
  </div>
 </header>
 <main id="main">
@@ -49,7 +47,9 @@
  </div>
  <div class="hero-bottom wrap">
   <a class="scroll" href="#vision"><span class="mouse"></span>Scroll to explore</a>
-  <div class="controls"><button class="round audio" aria-label="Turn sound on" aria-pressed="false" title="Turn sound on"><svg class="icon"><use href="#mute"/></svg></button><button class="round motion" aria-label="Pause motion" title="Pause motion"><svg class="icon"><use href="#pause"/></svg></button></div>
+  <div class="music-home">
+   <button class="audio" type="button"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Play music</span></button>
+  </div>
  </div>
 </section>
 <section class="wrap vision section" id="vision" aria-labelledby="why">
@@ -68,8 +68,8 @@
    <span class="kicker">Private Vault</span>
    <h2 id="private">Your things.<br><em>Your choice.</em></h2>
    <p>Our first project is a private list of the things you own. Take a photo. Give it a name. Sort it by room or estate sale. Keep the list for yourself, even if it’s just for insurance.</p>
-   <p>Marking something <strong>Sell</strong> keeps it private. You get to check exactly what a buyer would see before you share it.</p>
-   <div class="prompt"><svg class="icon"><use href="#leaf"/></svg><div><strong>Try it with a garden stool.</strong><p>Pick Sell, then see if you can get a $25 offer. It’s all pretend. No account, photos, or real money needed.</p></div></div>
+   <p>Choose <strong>Sell</strong> to start a draft. It stays private until you review it and choose to share it.</p>
+   <div class="prompt"><svg class="icon"><use href="#leaf"/></svg><div><strong>Try it with a garden stool.</strong><p>Choose Sell and see if you can get a $25 offer. This is just practice. You won’t need an account, a photo, or money.</p></div></div>
    <a class="pill solid" href="#sample" id="try">Try the example</a>
   </div>
   <div class="stage appear">
@@ -100,7 +100,7 @@
  <div class="text appear"><span class="kicker">Questions</span><h2 id="faq">A few things <br>you might <em>ask.</em></h2></div>
  <div class="answers appear">
   <details><summary>Can I use Private Vault today?</summary><p>You can try the garden stool example here. We’re still testing the full app in private. This page has no real listings, payments, or accounts.</p><a href="#sample">Try the example</a></details>
-  <details><summary>Do I need to prove who I am?</summary><p>Keeping your own list should never need an ID. For selling, we plan to let you verify your identity privately or agree to an AI review of the listing before it goes up. Neither choice would put your legal name on the listing.</p></details>
+  <details><summary>Do I need to prove who I am?</summary><p>Keeping your own list should never need an ID. For sales, we’re exploring ways to let you prove who you are without showing your legal name on the listing. You may also choose to have AI check the listing itself.</p></details>
   <details><summary>Where will my pictures go?</summary><p>The plan is to keep originals on your device. You’ll review a separate copy before sharing it. We want to remove location details and give you a way to crop the picture or hide the background. Sending photos to an outside AI should always take your permission.</p></details>
   <details><summary>What happens if I lose my phone?</summary><p>A list kept only on a phone can be lost with it. We’re working toward backups you control, with a way to restore your list on a new device. We’re interested in <a href="https://autonomi.com/" rel="noreferrer">Autonomi</a> as one possible storage option.</p></details>
   <details><summary>Do I need special software or digital money?</summary><p>Our goal is as simple as scanning a QR code or opening a link on your phone. You should be able to take part without an AI assistant, a crypto wallet, or a social media account.</p></details>
@@ -112,12 +112,12 @@
  <div class="wrap invite appear">
   <span class="kicker">Help us test</span>
   <h2 id="together">Make it work <em>for everyone.</em></h2>
-  <p>One confusing button is worth telling us about. Try the stool, then let us know where you got stuck or what would make it easier. Anyone can help.</p>
-  <div class="actions"><a class="pill gold" href="#sample">Try the example</a><button class="pill outlined" data-feedback>Share feedback</button></div>
+  <p>Try selling the garden stool. Was a button hard to find? Did a step feel confusing? Tell us what would make it easier. Anyone can help.</p>
+  <div class="actions"><a class="pill gold" href="#sample">Try the example</a><button class="pill outlined" data-feedback>Write feedback</button></div>
  </div>
 </section>
 </main>
-<footer><div class="wrap footerrow"><a href="#home" class="brand"><img src="oak.svg" alt="" width="45" height="45">SafeNetwork</a><div class="footlinks"><a href="#vision">Our vision</a><a href="#vault">Private Vault</a><a href="#code" class="code"><svg class="icon"><use href="#github"/></svg>Help with code</a><button class="motion">Pause motion</button></div></div>
+<footer><div class="wrap footerrow"><a href="#home" class="brand"><img src="oak.svg" alt="" width="45" height="45">SafeNetwork</a><div class="footlinks"><a href="#vision">Our vision</a><a href="#vault">Private Vault</a><a href="#code" class="code"><svg class="icon"><use href="#github"/></svg>Help with code</a><button class="motion">Pause animations</button></div></div>
 <div class="wrap purpose">
   <h2>Free software. Open participation.</h2>
   <p>SafeNetwork is an independent, community-driven project. Our goal is to make Private Vault free for everyone to use and share.</p>
@@ -126,20 +126,23 @@
 </footer>
 <dialog class="film" aria-labelledby="storytitle">
  <div class="slide"><img alt="" src="valley.webp"></div>
+ <div class="music-story"></div>
  <button class="round exit" aria-label="Close story"><svg class="icon"><use href="#close"/></svg></button>
  <div class="captions"><div aria-live="polite"><h2 id="storytitle"></h2><p id="storyline"></p></div>
  <div class="timeline"></div>
  <div class="filmbar">
-  <button id="previous">Back</button><div class="controls"><button class="round audio" aria-label="Turn sound on" aria-pressed="false"><svg class="icon"><use href="#mute"/></svg></button><button class="round" id="playpause" aria-label="Pause story"><svg class="icon"><use href="#pause"/></svg></button></div><button id="next">Next</button>
+  <button id="previous">Back</button>
+  <button id="playpause">Pause story</button>
+  <button id="next">Next</button>
  </div></div>
 </dialog>
 <dialog class="feedback" aria-labelledby="feedbacktitle">
  <button class="round exit" aria-label="Close feedback"><svg class="icon"><use href="#close"/></svg></button>
  <span class="kicker">Help us test</span><h2 id="feedbacktitle">What did you notice?</h2>
- <p>Share a note with the person who invited you. Leave out any personal details.</p>
+ <p>Copy or share your note with the person who invited you. Please leave out personal details.</p>
  <form><label for="note">What worked or felt confusing?</label>
  <textarea rows="4" id="note" required maxlength="1500" placeholder="I expected the Sell button to…"></textarea>
- <div class="actions"><button class="pill solid" id="copy" type="submit">Copy feedback</button><button class="pill soft" id="share" hidden type="button">Share note</button><button class="pill soft" id="save" type="button">Save note</button></div>
+ <div class="actions"><button class="pill solid" id="copy" type="submit">Copy note</button><button class="pill soft" id="share" hidden type="button">Share note</button><button class="pill soft" id="save" type="button">Save note</button></div>
  <p id="result" role="status">This page keeps your note here until you choose where to send it.</p></form>
 </dialog>
 </body>

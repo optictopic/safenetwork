@@ -14,26 +14,42 @@ function setMotion(value) {
   still = value;
   root.classList.toggle('still', still);
   root.classList.toggle('user-motion', !still);
-  const label = still ? 'Resume motion' : 'Pause motion';
-  icon($('.hero .motion'), still ? 'play' : 'pause',label);
-  $('footer .motion').textContent = label;
+  $('footer .motion').textContent = still ? 'Resume animations' : 'Pause animations';
   if (still) {
-    ['--px','--py','--y'].forEach(key => root.style.removeProperty(key));
+    resetGlide();
     all('.waiting').forEach(el => el.classList.remove('waiting'));
   }
+}
+const hero = $('.hero');
+let dx=0,dy=0,x=0,y=0,ticking=false;
+function resetGlide(){
+  dx=dy=x=y=0;
+  ['--px','--py','--y'].forEach(key => hero.style.removeProperty(key));
 }
 setMotion(still);
 all('.motion').forEach(b => b.onclick = () => setMotion(!still));
 motionQuery.addEventListener('change', e => setMotion(e.matches));
-const menu = $('.menu');
+const menu = $('.menu'), links=$('#links');
 function toggleMenu(open) {
-  $('#links').classList.toggle('open',open);
+  links.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',String(open));
 }
-menu.onclick = () => toggleMenu(!$('#links').classList.contains('open'));
+// Keep the tab order in step with the header at both widths.
+const smallHeader=matchMedia('(max-width:1000px)');
+function arrangeLinks(){
+  toggleMenu(false);
+  if(smallHeader.matches)menu.after(links);
+  else $('.join').before(links);
+}
+arrangeLinks();
+smallHeader.addEventListener('change',arrangeLinks);
+menu.onclick = () => toggleMenu(!links.classList.contains('open'));
 document.addEventListener('click', e => { if(!menu.contains(e.target)) toggleMenu(false); });
+document.addEventListener('focusin', e => {
+  if (menu.getAttribute('aria-expanded')==='true' && !e.target.closest('#links,.menu')) toggleMenu(false);
+});
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && $('#links').classList.contains('open')) {
+  if (e.key === 'Escape' && links.classList.contains('open')) {
     toggleMenu(false);
     menu.focus();
   }
@@ -72,8 +88,6 @@ for(const field of all('.glints')) {
     field.append(node);
   }
 }
-const hero = $('.hero');
-let dx=0,dy=0,x=0,y=0,ticking=false;
 function glide(){
   ticking=false;
   if(still || document.hidden || scrollY > hero.offsetHeight) return;
@@ -93,41 +107,53 @@ window.addEventListener('scroll',()=>{
     hero.style.setProperty('--y',Math.max(0,scrollY*.115)+'px');
 },{passive:true});
 // Morning in the Village Square, take one. Load only on request.
-let audio, master, track, sound=false;
-function appearance(label){
-  all('.audio').forEach(b=>{
-    b.setAttribute('aria-pressed',String(sound));
-    icon(b,sound?'sound':'mute',label || (sound?'Turn sound off':'Turn sound on'));
-  });
+const music=$('.audio'), track=new Audio();
+track.loop=true;
+track.preload='none';
+let audio, master, resumeOnReturn=false, failed=false, attempt=0;
+function musicState(label, playing=false){
+  music.classList.toggle('playing',playing);
+  icon(music,playing?'pause':'play',label);
+  $('span',music).textContent=label;
 }
-function unavailable(){
-  sound=false;
-  appearance('Music unavailable. Tap to retry');
+function musicError(){
+  failed=true;
+  resumeOnReturn=false;
+  track.pause();
+  musicState('Retry music');
 }
+track.addEventListener('play',()=>{if(!track.paused)musicState('Pause music',true);});
+track.addEventListener('pause',()=>{if(track.paused && !failed)musicState('Play music');});
+track.addEventListener('error',musicError);
 async function playMusic(){
+  failed=false;
+  const id=++attempt;
   try{
-    if(!audio){
-      audio=new (window.AudioContext||window.webkitAudioContext)();
-      master=audio.createGain();
-      master.connect(audio.destination);
-      track=new Audio('morning-in-the-village-square.mp3');
-      track.loop=true;
-      audio.createMediaElementSource(track).connect(master);
+    if(!track.src){
+      const Context=window.AudioContext||window.webkitAudioContext;
+      if(Context){
+        audio=new Context();
+        master=audio.createGain();
+        master.connect(audio.destination);
+        audio.createMediaElementSource(track).connect(master);
+      }else track.volume=.18;
+      track.src='morning-in-the-village-square.mp3';
     }
     if(track.error)track.load();
-    master.gain.setValueAtTime(0,audio.currentTime);
-    master.gain.linearRampToValueAtTime(.18,audio.currentTime+1.6);
-    await Promise.all([audio.resume(),track.play()]);
+    if(audio){
+      master.gain.cancelScheduledValues(audio.currentTime);
+      master.gain.setValueAtTime(0,audio.currentTime);
+      master.gain.linearRampToValueAtTime(.18,audio.currentTime+1.6);
+    }
+    await Promise.all([audio?.resume(),track.play()]);
   }catch{
-    if(sound && !document.hidden)unavailable();
+    if(id===attempt && !document.hidden)musicError();
   }
 }
-all('.audio').forEach(btn=>btn.onclick=()=>{
-  sound=!sound;
-  appearance();
-  if(sound)playMusic();
-  else if(track)track.pause();
-});
+music.onclick=()=>{
+  if(track.paused)playMusic();
+  else{attempt++;track.pause();}
+};
 const film=$('.film'), feedback=$('.feedback');
 all('.exit').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 all('dialog').forEach(d=>d.onclick=e=>{
@@ -137,9 +163,9 @@ all('dialog').forEach(d=>d.onclick=e=>{
 });
 const frames=[
  ['valley','A stool sits in a shed.','You haven’t used it in a year. Two streets over, someone could use it every day.'],
- ['stool','You decide what to share.','Your photo goes in your Private Vault. Only the details you pick for the listing should leave it.'],
- ['garden','A neighbor finds you.','You use different sites. The sites can talk to each other. You agree on a fair price, or you decide to lend it.'],
- ['panorama','Imagine that everywhere.','That’s our hope for SafeNetwork. Help us see if a first step feels easy for you.']
+ ['stool','You decide what to share.','Your list stays private. You choose which photo and details a buyer can see.'],
+ ['garden','A neighbor finds you.','Your neighbor finds the stool on another site. You can agree on a price or lend it for the day.'],
+ ['panorama','Imagine that everywhere.','Try selling the stool yourself. It’s just practice. No money changes hands.']
 ];
 let scene=0,elapsed=0,last=0,running=false,frameId,pan;
 const duration=8200;
@@ -150,7 +176,7 @@ function progress(){
 }
 function playStory(on){
   running=on;
-  icon($('#playpause'),on?'pause':'play',on?'Pause story':elapsed===duration?'Replay story':'Play story');
+  $('#playpause').textContent=on?'Pause story':elapsed===duration?'Replay story':elapsed?'Resume story':'Play story';
   cancelAnimationFrame(frameId);
   if(on){last=performance.now();frameId=requestAnimationFrame(tick);}
 }
@@ -173,24 +199,42 @@ function showScene(i){
   $('#storytitle').textContent=title;$('#storyline').textContent=line;
   $('#previous').disabled=i===0;
   $('#next').textContent=scene===frames.length-1?'Try it':'Next';
-  if(pan)pan.cancel();
+  if(pan){pan.cancel();pan=null;}
   if(!still && pic.animate){
     pan=pic.animate([{transform:'scale(1.02)'},{transform:'scale(1.115)'}],{duration,fill:'both'});
     pan.pause();
   }
   progress();
 }
-$('#watch').onclick=()=>{film.showModal();root.classList.add('watching');showScene(0);playStory(!still);};
+$('#watch').onclick=()=>{
+  $('.music-story').append(music);
+  showScene(0);
+  film.showModal();
+  root.classList.add('watching');
+  playStory(!still);
+};
 $('#playpause').onclick=()=>{if(elapsed===duration)showScene(0);playStory(!running);};
 $('#previous').onclick=()=>{if(scene>0){showScene(scene-1);playStory(running);}};
-$('#next').onclick=()=>{if(scene===frames.length-1){film.close();location.hash='#sample';$('#sample').focus();}else showScene(scene+1);};
+$('#next').onclick=()=>{if(scene===frames.length-1){film.close();startExample();}else{showScene(scene+1);playStory(running);}};
 film.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight' && scene<frames.length-1)$('#next').click();
   if(e.key==='ArrowLeft')$('#previous').click();
 });
-film.addEventListener('close',()=>{root.classList.remove('watching');playStory(false);if(pan)pan.cancel();});
+film.addEventListener('close',()=>{
+  $('.music-home').append(music);
+  root.classList.remove('watching');
+  playStory(false);
+  if(pan){pan.cancel();pan=null;}
+});
 document.addEventListener('visibilitychange',()=>{
-  if(sound && track) { if(document.hidden) track.pause(); else playMusic(); }
+  if(document.hidden){
+    resumeOnReturn=!track.paused;
+    attempt++;
+    track.pause();
+  }else if(resumeOnReturn){
+    resumeOnReturn=false;
+    playMusic();
+  }
   if(document.hidden && film.open)playStory(false);
 });
 // Only fictional, local examples. Practice approval cannot create a real listing.
@@ -198,11 +242,11 @@ const steps = {
  initial:['Only you can see this','Garden stool','Collection · Garden shed','Keep it on your list or get it ready to sell.',[['Keep','kept'],['Sell','draft']]],
  kept:['Kept private','Garden stool','Collection · Garden shed','Only you can see it. You can change your mind at any time.',[['Sell','draft']]],
  draft:['Still private','Garden stool','Asking price · $35','You chose Sell. Nobody else can see it yet.',[['Keep','kept'],['Review listing','review']]],
- review:['Buyer preview · Still private','Garden stool · $35','Wooden stool with green legs.','Buyers would see just this photo, title, price, and description. Your name and collection stay private.',[['Go back','draft'],['Post in practice','posted']]],
+ review:['Buyer preview · Still private','Garden stool · $35','Wooden stool with green legs.','Buyers would see just this photo, title, price, and description. Your name and collection stay private.',[['Go back','draft'],['Post practice listing','posted']]],
  posted:['Listed in practice','Garden stool · $35','A pretend offer came in.','A neighbor offers $25. Would you like to accept?', [['Decline','declined'],['Accept $25','sold'],['Withdraw listing','withdrawn']]],
- declined:['Listed in practice','Offer declined','The price is still $35.','No one bought the stool.',[['Withdraw listing','withdrawn'],['Try another offer','posted']]],
- withdrawn:['Only you can see this','Listing withdrawn','The stool is back on your private list.','No one bought it. You can try again.',[['Try again','draft'],['Give feedback','feedback']]],
- sold:['Practice complete','Agreed at $25','You and your neighbor each get the same note.','Garden stool · $25 agreed. The listing is closed. No money changed hands.',[['Give feedback','feedback']]]
+ declined:['Listed in practice','Offer declined','The price is still $35.','No one bought the stool.',[['Withdraw listing','withdrawn'],['See offer again','posted']]],
+ withdrawn:['Only you can see this','Listing withdrawn','The stool is back on your private list.','No one bought it. You can try again.',[['Try again','draft'],['Write feedback','feedback']]],
+ sold:['Practice complete','Agreed at $25','You and your neighbor each get the same note.','Garden stool · $25 agreed. The listing is closed. No money changed hands.',[['Write feedback','feedback']]]
 };
 let practiceState='initial';
 const sample=$('#sample'),practice=$('#practice');
@@ -214,6 +258,7 @@ function practiceStep(id,active=true){
   const img=document.createElement('img');
   img.src='stool.webp';img.alt='Wooden garden stool with green legs';img.loading='lazy';
   if(!['initial','kept','draft','review'].includes(id))img.className='small';
+  practice.classList.toggle('preview',id==='review');
   practice.append(img);
   for(const [tag,t,cls] of [['p',hint,'hint'],['h3',title,''],['p',subtitle,''],['p',details,'']]){
     const block=document.createElement(tag);
@@ -234,14 +279,24 @@ function practiceStep(id,active=true){
     if(rect.top<5||rect.bottom>innerHeight-6)sample.scrollIntoView({block:'center'});
   }
 }
-all('a[href="#sample"]').forEach(link => link.addEventListener('click', () => {
-  if (practiceState === 'sold' || practiceState === 'withdrawn') practiceStep('initial',false);
+function startExample(){
+  if(practiceState==='sold'||practiceState==='withdrawn')practiceStep('initial',false);
+  if(location.hash!=='#sample')location.hash='#sample';
+  sample.focus({preventScroll:true});
+  sample.scrollIntoView({block:'center'});
+}
+all('a[href="#sample"]').forEach(link=>link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  startExample();
 }));
 $('.reset').onclick=()=>practiceStep('initial');
 practiceStep('initial',false);
 const note=$('#note'),result=$('#result'),form=$('form',feedback);
 function openFeedback(){
-  feedback.showModal();result.textContent='Nothing is sent automatically.';
+  result.textContent='Nothing is sent automatically.';
+  feedback.showModal();
+  feedback.scrollTop=0;
 }
 all('[data-feedback]').forEach(b=>b.onclick=openFeedback);
 note.oninput=()=>{note.setCustomValidity('');result.textContent='Nothing is sent automatically.';};
@@ -258,13 +313,14 @@ form.onsubmit=async e=>{
   }catch{
     note.focus();note.select();result.textContent='Your note is selected. Choose Copy on your device, then paste it in a message.';
   }
+  result.scrollIntoView({block:'nearest'});
 };
 if(navigator.share){
   $('#share').hidden=false;
   $('#share').onclick=async()=>{
     const text=getNote();if(!text)return;
     try{await navigator.share({title:'SafeNetwork feedback',text});result.textContent='Check your chosen app to confirm delivery.';}
-    catch(err){result.textContent=err.name==='AbortError'?'Sharing canceled. Your note is still here.':'Use Copy feedback to share your note instead.';}
+    catch(err){result.textContent=err.name==='AbortError'?'Sharing canceled. Your note is still here.':'Use Copy note to share your note instead.';}
   };
 }
 $('#save').onclick=()=>{
@@ -274,5 +330,6 @@ $('#save').onclick=()=>{
   a.download='SafeNetwork-feedback.txt';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   result.textContent='Look in your downloads for SafeNetwork-feedback.txt. You can send the file to the person who invited you.';
+  result.scrollIntoView({block:'nearest'});
 };
 })();

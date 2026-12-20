@@ -21,7 +21,7 @@ img{display:block;max-width:100%;height:auto}
 .skip:focus{transform:none}
 .wrap{width:min(86%,1450px);margin-inline:auto}
 header{position:absolute;top:0;left:0;right:0;z-index:5}
-.navrow,.footerrow,.footlinks,nav,.brand,.actions,.pill,.watch,.hero-bottom,.controls,.scroll,.round,.phonehead,.phonehead span,.filmbar,.timeline,.code,.prompt,.menu{display:flex;align-items:center}
+.navrow,.footerrow,.footlinks,nav,.brand,.actions,.pill,.watch,.hero-bottom,.audio,.scroll,.round,.phonehead,.phonehead span,.filmbar,.timeline,.code,.prompt,.menu{display:flex;align-items:center}
 .navrow,.footerrow,.hero-bottom,.phonehead,.filmbar{justify-content:space-between}
 .navrow{height:clamp(86px,7.6vw,126px)}
 nav,.footlinks{gap:clamp(21px,3vw,60px);font-weight:700}
@@ -45,8 +45,11 @@ nav a:hover:after,.footlinks a:hover:after,.footlinks button:hover:after{transfo
 .actions{gap:1.95rem;flex-wrap:wrap}
 .round{width:46px;height:46px;border-radius:50%;background:#fffefaad;border:1px solid #17443133;backdrop-filter:blur(10px);color:var(--ink)}
 .round:hover{background:white}
-.controls{gap:10px}
-.audio[aria-pressed=true]{color:#fff;background:var(--ink)}
+.audio{justify-content:center;gap:.48rem;border:1px solid #103e3133;background:#fffdf5f2;color:var(--ink);border-radius:99px;min-height:46px;min-width:9.25rem;padding:.6rem 1rem;font-size:.95rem;font-weight:700;box-shadow:0 3px 14px #153b2a1c;transition:background .2s,color .2s}
+.audio .icon{width:1.15em;height:1.15em}
+.audio:hover{background:white}
+.audio.playing{color:#fff;background:var(--ink);border-color:#ffffff80}
+.music-story{position:absolute;top:19px;left:19px;z-index:1}
 .hero{position:relative;min-height:max(720px,57.8vw,100svh);display:flex;align-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(white 5%,#fff8e6 75%,#ebd1b8)}
 .sky,.island,.glints,.haze,.night,.slide{position:absolute;inset:0;pointer-events:none}
 .sky{z-index:-1}
@@ -124,7 +127,7 @@ h2{font-size:clamp(3rem,4.5vw,5.7rem);line-height:1.06}
 .buttons button{padding:.65rem .9rem;min-height:48px;flex:auto}
 .soft{background:#e5eedf}
 .soft:hover{background:#d1e7cb}
-.reset{text-decoration:underline;display:block;margin:16px auto 0;font-size:.94rem;text-underline-offset:4px}
+.reset{text-decoration:underline;display:block;min-height:44px;margin:8px auto 0;font-size:.94rem;text-underline-offset:4px}
 .world{position:relative;overflow:hidden;background:radial-gradient(circle at 23% 50%,#175043,transparent 36%),#0b352b;color:#fffbeb}
 .world .kicker,.world em,.help .kicker,.help em{color:var(--gold)}
 .world .text>p,.world details p{color:#e2eee5}
@@ -183,16 +186,28 @@ textarea{width:100%;border-radius:14px;padding:14px 17px;display:block;border:1p
 .slide img{width:100%;height:100%;object-fit:cover;object-position:70% center}
 .slide:after{content:"";position:absolute;inset:0;background:linear-gradient(#12372a11 23%,#052017b0 63%,#011e18f7 100%)}
 .filmbar,.timeline{gap:8px}
-.captions{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(72svh,620px);padding:clamp(26px,5vw,58px) clamp(26px,5vw,58px) 24px;text-shadow:0 2px 7px #10261861;padding-top:min(25vh,180px)}
+.captions{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(72svh,620px);padding:clamp(26px,5vw,58px) clamp(26px,5vw,58px) 24px;text-shadow:0 2px 7px #10261861;padding-top:clamp(84px,25svh,180px)}
 .captions h2{font-size:clamp(2rem,4.5vw,3.6rem)}
 .captions p{font-size:clamp(1.06rem,1.75vw,1.42rem);max-width:32em;line-height:1.45;margin:1rem 0}
 .timeline{margin:1rem 0 .8rem}
 .timeline i{display:block;flex:1;height:3px;background:#fff5}
 .timeline i:before{content:"";display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(var(--amount,0));transform-origin:left}
-.filmbar>button{padding:.9rem 0;font-weight:bold;width:6rem;text-align:left}
+.filmbar>button{padding:.9rem 0;font-weight:bold;min-width:44px;text-align:left}
+#playpause{text-align:center;min-width:7.5rem}
 .filmbar>button:last-child{text-align:right}
 .film .round{background:#ffffffe0}
-.film .audio[aria-pressed=true]{background:#124534}
+.filmbar button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-height:480px) and (orientation:landscape){
+ .film{width:96%;max-height:96svh}
+ .captions{padding:70px 24px 6px;min-height:94svh}
+ .captions h2{font-size:1.8rem}
+ .captions p{margin:.45rem 0;font-size:1rem;max-width:none}
+ .film .slide:after{background:linear-gradient(#05201744,#052017bc 32%,#011e18 100%)}
+ .film .exit,.music-story{top:12px}
+ .timeline{margin:.55rem 0 .2rem}
+ .filmbar>button{padding:.55rem 0;min-height:44px}
+}
+
 @media(min-width:1750px){.wrap{width:84%;max-width:1820px}.hero{min-height:max(57.8vw,100svh)}}
 @media(max-width:1200px){
  .wrap{width:89%}
@@ -299,14 +314,13 @@ textarea{width:100%;border-radius:14px;padding:14px 17px;display:block;border:1p
  .flock{scale:.6}
  .butterfly{scale:.55}
  .hero-bottom{bottom:13px}
- .hero-bottom .round{width:42px;height:42px;background:#fffdf6dd}
- .hero-bottom .audio[aria-pressed=true]{background:var(--ink)}
+ .audio{min-height:44px;font-size:.9rem;min-width:8.75rem}
  .invite .pill{min-height:50px;padding-inline:1.1rem;font-size:.95rem}
  .invite .actions{gap:.75rem}
  .garden img{object-position:58% center}
  .phone{border-width:6px;padding:17px}
  .phonehead{padding:4px 3px 14px}
- .filmbar>button{width:5rem}
+ .filmbar{font-size:.95rem}
 }
 @media(max-width:370px){
  .wrap{width:91%}
@@ -356,3 +370,20 @@ textarea{width:100%;border-radius:14px;padding:14px 17px;display:block;border:1p
 .purpose{border-top:1px solid #20463438;padding:clamp(28px,3vw,45px) 0 clamp(40px,5vw,72px)}
 .purpose h2{font-size:clamp(1.6rem,2.25vw,2.3rem);letter-spacing:-.035em;line-height:1.18}
 .purpose p{max-width:75ch;margin-top:.85rem;color:var(--copy);font-size:1rem;line-height:1.65}
+
+@media(max-height:700px) and (max-width:780px){
+ .phone{padding:14px}
+ .phonehead{padding-bottom:10px}
+ #practice img:not(.small){max-height:25svh;object-fit:contain;margin:auto}
+ #practice.preview img{max-height:16svh}
+ #practice h3{font-size:1.65rem}
+ #practice p{line-height:1.4}
+ #practice .hint{margin-top:10px}
+ #practice .buttons{padding-top:8px}
+ #practice .buttons button{min-height:44px;padding:.55rem .75rem}
+ .feedback{padding:20px}
+ .feedback p,.feedback #result{margin:.75rem 0}
+ .feedback .kicker{margin-bottom:.9rem}
+ .feedback textarea{height:5.5rem;margin-bottom:.7rem}
+ .feedback .pill{padding:.55rem .8rem;min-height:44px}
+}
